@@ -1,0 +1,148 @@
+{
+  "_type": "Project",
+  "_id": "AAAAAAFF+h6SjaM2Hec=",
+  "name": "Маркетплейс Ферма (ER-диаграмма)",
+  "ownedElements": [
+    {
+      "_type": "ERDDataModel",
+      "_id": "ERDModel_1",
+      "name": "Модель данных Ферма",
+      "ownedElements": [
+        {
+          "_type": "ERDDiagram",
+          "_id": "ERDDiagram_1",
+          "name": "ER-диаграмма БД",
+          "defaultDiagram": true
+        },
+        {
+          "_type": "ERDEntity",
+          "_id": "Entity_Users",
+          "name": "Пользователи (users)",
+          "columns": [
+            { "_type": "ERDColumn", "_id": "u_1", "name": "id (ID пользователя)", "type": "INTEGER", "primaryKey": true },
+            { "_type": "ERDColumn", "_id": "u_2", "name": "messenger_id (ID в MAX)", "type": "VARCHAR", "unique": true },
+            { "_type": "ERDColumn", "_id": "u_3", "name": "phone (Телефон)", "type": "VARCHAR" },
+            { "_type": "ERDColumn", "_id": "u_4", "name": "name (Имя)", "type": "VARCHAR" },
+            { "_type": "ERDColumn", "_id": "u_5", "name": "farm_name (Название фермы)", "type": "VARCHAR", "nullable": true },
+            { "_type": "ERDColumn", "_id": "u_6", "name": "roles (Роли: битовая маска)", "type": "INTEGER" },
+            { "_type": "ERDColumn", "_id": "u_7", "name": "is_blocked (Блокировка)", "type": "BOOLEAN" },
+            { "_type": "ERDColumn", "_id": "u_8", "name": "created_at (Дата регистрации)", "type": "TIMESTAMP" }
+          ]
+        },
+        {
+          "_type": "ERDEntity",
+          "_id": "Entity_Locations",
+          "name": "Локации (locations)",
+          "columns": [
+            { "_type": "ERDColumn", "_id": "l_1", "name": "id (ID локации)", "type": "INTEGER", "primaryKey": true },
+            { "_type": "ERDColumn", "_id": "l_2", "name": "type (Тип: город/район/НП)", "type": "VARCHAR" },
+            { "_type": "ERDColumn", "_id": "l_3", "name": "name (Название)", "type": "VARCHAR" },
+            { "_type": "ERDColumn", "_id": "l_4", "name": "coordinates (Координаты)", "type": "VARCHAR" },
+            { "_type": "ERDColumn", "_id": "l_5", "name": "parent_id (Родительская локация)", "type": "INTEGER", "foreignKey": true, "referenceTo": "l_1" }
+          ]
+        },
+        {
+          "_type": "ERDEntity",
+          "_id": "Entity_SellerLoc",
+          "name": "Локации продавцов (seller_locations)",
+          "columns": [
+            { "_type": "ERDColumn", "_id": "sl_1", "name": "user_id (ID продавца)", "type": "INTEGER", "primaryKey": true, "foreignKey": true, "referenceTo": "u_1" },
+            { "_type": "ERDColumn", "_id": "sl_2", "name": "location_id (ID локации)", "type": "INTEGER", "primaryKey": true, "foreignKey": true, "referenceTo": "l_1" },
+            { "_type": "ERDColumn", "_id": "sl_3", "name": "description (Описание точки)", "type": "TEXT" }
+          ]
+        },
+        {
+          "_type": "ERDEntity",
+          "_id": "Entity_BuyerLoc",
+          "name": "Локации покупателей (buyer_locations)",
+          "columns": [
+            { "_type": "ERDColumn", "_id": "bl_1", "name": "user_id (ID покупателя)", "type": "INTEGER", "primaryKey": true, "foreignKey": true, "referenceTo": "u_1" },
+            { "_type": "ERDColumn", "_id": "bl_2", "name": "location_id (ID локации)", "type": "INTEGER", "primaryKey": true, "foreignKey": true, "referenceTo": "l_1" }
+          ]
+        },
+        {
+          "_type": "ERDEntity",
+          "_id": "Entity_Categories",
+          "name": "Категории товаров (categories)",
+          "columns": [
+            { "_type": "ERDColumn", "_id": "c_1", "name": "id (ID категории)", "type": "INTEGER", "primaryKey": true },
+            { "_type": "ERDColumn", "_id": "c_2", "name": "name (Название)", "type": "VARCHAR" },
+            { "_type": "ERDColumn", "_id": "c_3", "name": "sort_order (Порядок вывода)", "type": "INTEGER" }
+          ]
+        },
+        {
+          "_type": "ERDEntity",
+          "_id": "Entity_Ads",
+          "name": "Объявления (ads)",
+          "columns": [
+            { "_type": "ERDColumn", "_id": "a_1", "name": "id (Номер объявления)", "type": "INTEGER", "primaryKey": true },
+            { "_type": "ERDColumn", "_id": "a_2", "name": "seller_id (ID продавца)", "type": "INTEGER", "foreignKey": true, "referenceTo": "u_1" },
+            { "_type": "ERDColumn", "_id": "a_3", "name": "category_id (ID категории)", "type": "INTEGER", "foreignKey": true, "referenceTo": "c_1" },
+            { "_type": "ERDColumn", "_id": "a_4", "name": "moderator_id (ID модератора)", "type": "INTEGER", "foreignKey": true, "referenceTo": "u_1" },
+            { "_type": "ERDColumn", "_id": "a_5", "name": "title (Название товара)", "type": "VARCHAR" },
+            { "_type": "ERDColumn", "_id": "a_6", "name": "description (Описание)", "type": "TEXT" },
+            { "_type": "ERDColumn", "_id": "a_7", "name": "price (Цена)", "type": "DECIMAL" },
+            { "_type": "ERDColumn", "_id": "a_8", "name": "unit (Единица измерения)", "type": "VARCHAR" },
+            { "_type": "ERDColumn", "_id": "a_9", "name": "status (Статус)", "type": "VARCHAR" },
+            { "_type": "ERDColumn", "_id": "a_10", "name": "created_at (Дата создания)", "type": "TIMESTAMP" },
+            { "_type": "ERDColumn", "_id": "a_11", "name": "activated_at (Дата активации)", "type": "TIMESTAMP" },
+            { "_type": "ERDColumn", "_id": "a_12", "name": "expires_at (Дата истечения)", "type": "TIMESTAMP" },
+            { "_type": "ERDColumn", "_id": "a_13", "name": "reject_reason (Причина отказа)", "type": "TEXT" }
+          ]
+        },
+        {
+          "_type": "ERDEntity",
+          "_id": "Entity_AdPhotos",
+          "name": "Фотографии (ad_photos)",
+          "columns": [
+            { "_type": "ERDColumn", "_id": "ap_1", "name": "id (ID фото)", "type": "INTEGER", "primaryKey": true },
+            { "_type": "ERDColumn", "_id": "ap_2", "name": "ad_id (ID объявления)", "type": "INTEGER", "foreignKey": true, "referenceTo": "a_1" },
+            { "_type": "ERDColumn", "_id": "ap_3", "name": "file_url (Путь к файлу)", "type": "VARCHAR" }
+          ]
+        },
+        {
+          "_type": "ERDEntity",
+          "_id": "Entity_Reservations",
+          "name": "Бронирование (reservations)",
+          "columns": [
+            { "_type": "ERDColumn", "_id": "r_1", "name": "id (ID резерва)", "type": "INTEGER", "primaryKey": true },
+            { "_type": "ERDColumn", "_id": "r_2", "name": "ad_id (ID объявления)", "type": "INTEGER", "foreignKey": true, "referenceTo": "a_1" },
+            { "_type": "ERDColumn", "_id": "r_3", "name": "buyer_id (ID покупателя)", "type": "INTEGER", "foreignKey": true, "referenceTo": "u_1" },
+            { "_type": "ERDColumn", "_id": "r_4", "name": "quantity (Количество)", "type": "DECIMAL" },
+            { "_type": "ERDColumn", "_id": "r_5", "name": "status (Статус резерва)", "type": "VARCHAR" },
+            { "_type": "ERDColumn", "_id": "r_6", "name": "created_at (Дата создания)", "type": "TIMESTAMP" },
+            { "_type": "ERDColumn", "_id": "r_7", "name": "confirmed_at (Дата подтверждения)", "type": "TIMESTAMP" }
+          ]
+        },
+        {
+          "_type": "ERDEntity",
+          "_id": "Entity_Payments",
+          "name": "Платежи СБП (payments)",
+          "columns": [
+            { "_type": "ERDColumn", "_id": "p_1", "name": "id (ID платежа)", "type": "INTEGER", "primaryKey": true },
+            { "_type": "ERDColumn", "_id": "p_2", "name": "ad_id (ID объявления)", "type": "INTEGER", "foreignKey": true, "referenceTo": "a_1" },
+            { "_type": "ERDColumn", "_id": "p_3", "name": "amount (Сумма: 9 руб.)", "type": "DECIMAL" },
+            { "_type": "ERDColumn", "_id": "p_4", "name": "status (Статус оплаты)", "type": "VARCHAR" },
+            { "_type": "ERDColumn", "_id": "p_5", "name": "external_tx_id (ID транзакции)", "type": "VARCHAR" },
+            { "_type": "ERDColumn", "_id": "p_6", "name": "qr_code_url (Ссылка на QR-код)", "type": "VARCHAR" },
+            { "_type": "ERDColumn", "_id": "p_7", "name": "created_at (Дата оплаты)", "type": "TIMESTAMP" }
+          ]
+        },
+        {
+          "_type": "ERDEntity",
+          "_id": "Entity_ModLog",
+          "name": "Логи модерации (moderation_log)",
+          "columns": [
+            { "_type": "ERDColumn", "_id": "ml_1", "name": "id (ID записи)", "type": "INTEGER", "primaryKey": true },
+            { "_type": "ERDColumn", "_id": "ml_2", "name": "moderator_id (ID модератора)", "type": "INTEGER", "foreignKey": true, "referenceTo": "u_1" },
+            { "_type": "ERDColumn", "_id": "ml_3", "name": "target_type (Тип объекта)", "type": "VARCHAR" },
+            { "_type": "ERDColumn", "_id": "ml_4", "name": "target_id (ID объекта)", "type": "INTEGER" },
+            { "_type": "ERDColumn", "_id": "ml_5", "name": "action (Действие)", "type": "VARCHAR" },
+            { "_type": "ERDColumn", "_id": "ml_6", "name": "comment (Комментарий)", "type": "TEXT" },
+            { "_type": "ERDColumn", "_id": "ml_7", "name": "created_at (Время действия)", "type": "TIMESTAMP" }
+          ]
+        }
+      ]
+    }
+  ]
+}
